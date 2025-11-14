@@ -41,10 +41,50 @@ export class ContaController implements ContaRepository {
         }
     }
 
-    // Esses serão feitos amanhã :)
-    sacar(numero: number, valor: number): void {}
-    depositar(numero: number, valor: number): void {}
-    transferir(numeroOrigem: number, numeroDestino: number, valor: number): void {}
+    public sacar(numero: number, valor: number): void {
+        let conta = this.buscarNoArray(numero);
+
+        if (conta != null) {
+
+            if(conta.sacar(valor) == true)
+            console.log(colors.fg.green, "\nO Saque na Conta Número: " + numero + 
+                        " foi efetuado com sucesso!", colors.reset);
+        }else {
+            console.log(colors.fg.red, "\nA Conta Número: " + numero + 
+                " não foi encontrada!", colors.reset);
+        }
+    }
+
+    depositar(numero: number, valor: number): void {
+        let conta = this.buscarNoArray(numero);
+
+        if (conta != null) {
+            conta.depositar(valor);
+            console.log(colors.fg.green, "\nO Depósito na Conta número: " + numero + 
+                " foi efetuado com sucesso!", colors.reset);
+            
+        }else {
+            console.log(colors.fg.red, "\nA Conta Número: " + numero + 
+                " não foi encontrada!", colors.reset);
+        }
+    }
+
+    transferir(numeroOrigem: number, numeroDestino: number, valor: number): void {
+        let contaOrigem = this.buscarNoArray(numeroOrigem);
+        let contaDestino = this.buscarNoArray(numeroDestino);
+
+        if (contaOrigem != null && contaDestino != null) {
+            if (contaOrigem.sacar(valor) == true) {
+                contaDestino.depositar(valor);
+                console.log(colors.fg.green, "\nA Transferência da Conta Número: " + numeroOrigem +
+                    " para a Conta Número: " + numeroDestino + " foi efetuada com sucesso!", colors.reset);
+
+            }
+        } else {
+            console.log(colors.fg.red, "\nA Conta Número: " + numeroOrigem + 
+                " e/ou a Conta Número: " + numeroDestino + " não foram encontradas!", colors.reset);   
+        }
+    }
 
     private listaContas: Array<Conta> = new Array<Conta>();
     numero: number = 0;
